@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "tailwindcss";
 
 @theme {
   --color-primary: #1E3A8A;
@@ -10,7 +9,25 @@
   --color-main-text: #0F172A;
   --color-secondary-text: #64748B;
 }
+
 body {
   margin: 0;
   font-family: Inter, Arial, sans-serif;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-receipt,
+  #printable-receipt * {
+    visibility: visible;
+  }
+  #printable-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 16px;
+  }
 }
